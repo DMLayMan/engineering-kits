@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentHarnessStateContract",
+  "description": "Orthogonal state contract separating code execution, deterministic verification, and human release sign-off.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "revision",
+    "input_fingerprint",
+    "execution_stage",
+    "evidence_gates",
+    "updated_at"
+  ],
+  "properties": {
+    "task_id": { "type": "string" },
+    "revision": { "type": "integer", "minimum": 0 },
+    "input_fingerprint": {
+      "type": "string",
+      "description": "SHA-256 hash of scoped inputs; mismatch invalidates downstream sign-off."
+    },
+    "execution_stage": {
+      "type": "string",
+      "enum": [
+        "INTAKE",
+        "PROPOSED",
+        "DETERMINISTIC_CHECK_PASSED",
+        "HUMAN_GATE_PENDING",
+        "RELEASED",
+        "HALTED_CIRCUIT_BREAKER"
+      ]
+    },
+    "budget_used_usd": { "type": "number", "minimum": 0 },
+    "max_budget_usd": { "type": "number", "minimum": 0 },
+    "evidence_gates": {
+      "type": "object",
+      "required": ["unit_tests_exit_zero", "schema_contract_valid", "human_approved"],
+      "properties": {
+        "unit_tests_exit_zero": { "type": "boolean" },
+        "schema_contract_valid": { "type": "boolean" },
+        "blind_eval_recall": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "human_approved": { "type": "boolean" }
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}
