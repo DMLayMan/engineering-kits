@@ -9,6 +9,7 @@
 | Episode | Kit | What Problem It Solves |
 | :--- | :--- | :--- |
 | `EP-001` | [Production Agent Harness Starter (Minimal State Contract & Blind Eval)](./EP-001-agent-harness-starter/) | A zero-dependency reference starter for eliminating the three most common production Multi-Agent failures: **infinite ping-pong loops**, **dual-write state corruption**, and **self-graded evaluation inflation**. |
+| `EP-002` | [Context Budget Profiler & Lost-in-the-Middle Auditor](./EP-002-context-budget-profiler/) | A zero-dependency Python reference kit for diagnosing **Context Window dilution**, catching **Lost-in-the-Middle** rule placement risks, and enforcing hard token budgets before calling an LLM. |
 
 ## Quick Start
 
