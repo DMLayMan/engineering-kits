@@ -1,0 +1,23 @@
+{
+  "description": "Layered architecture import boundary rules (forbid inward/skip-layer leaks).",
+  "rules": [
+    {
+      "id": "NO_DOMAIN_TO_INFRA",
+      "source_prefix": "domain",
+      "forbidden_import_prefix": "infra",
+      "message": "Domain layer must stay pure and must not import infra adapters directly."
+    },
+    {
+      "id": "NO_DOMAIN_TO_API",
+      "source_prefix": "domain",
+      "forbidden_import_prefix": "api",
+      "message": "Domain layer must not depend on HTTP/RPC transport handlers."
+    },
+    {
+      "id": "NO_API_DIRECT_DB",
+      "source_prefix": "api",
+      "forbidden_import_prefix": "infra.db",
+      "message": "API handlers must call service layer instead of querying infra.db directly."
+    }
+  ]
+}
