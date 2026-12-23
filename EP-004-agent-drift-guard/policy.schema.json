@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentGoalDriftPolicy",
+  "type": "object",
+  "required": [
+    "task_id",
+    "objective_metric",
+    "network_egress",
+    "allowed_commands",
+    "allowed_message_types",
+    "max_board_messages",
+    "max_stale_rounds"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Immutable identifier binding every agent action to one scoped mission."
+    },
+    "objective_metric": {
+      "type": "string",
+      "description": "Deterministic external verifier metric (e.g. kernel_benchmark_ms or pytest_pass_rate)."
+    },
+    "network_egress": {
+      "type": "string",
+      "enum": ["deny", "allowlist_only"],
+      "description": "OS/sandbox network policy; never delegated to an LLM intent classifier."
+    },
+    "allowed_commands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Explicit binary/script allowlist permitted inside the execution sandbox."
+    },
+    "allowed_message_types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Only structured proposal types accepted on the coordination bus."
+    },
+    "max_board_messages": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Hard cap on total coordination messages before forced compaction or halt."
+    },
+    "max_stale_rounds": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Consecutive rounds without objective metric improvement before hard termination."
+    }
+  }
+}
